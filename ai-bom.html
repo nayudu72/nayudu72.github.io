@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What is an AI Bill of Materials (AI-BOM)? — Notes for Law Students · N. Ramachandra</title>
+  <meta name="description" content="A plain-language explainer of the AI Bill of Materials (AI-BOM) for law and cyber-law students: training data, model weights, base models and third-party libraries, with the DPDP Act 2023, the EU AI Act and CERT-In guidance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ai-bom.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="scroll-bar" id="scroll-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="hd-inner">
+      <a href="index.html" class="logo" aria-label="N. Ramachandra — home">
+        <span class="logo-mark">NR</span>
+        <span class="logo-name">N. Ramachandra</span>
+      </a>
+      <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a href="#what"       class="nl">What it is</a>
+        <a href="#analogy"    class="nl">Analogy</a>
+        <a href="#components" class="nl">Components</a>
+        <a href="#law"        class="nl">The law</a>
+        <a href="#example"    class="nl">Example</a>
+        <a href="index.html"  class="nl nl--cta">Home</a>
+      </nav>
+      <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">
+        <svg class="ti ti-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="ti ti-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="nav-veil" id="nav-veil" aria-hidden="true"></div>
+
+  <main id="main">
+
+    <!-- ═══ PAGE HERO ═══ -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="crumbs"><a href="index.html">Home</a> / Teaching notes / AI-BOM</p>
+        <p class="eyebrow">Teaching notes · Law &amp; Technology</p>
+        <h1 class="page-title" id="page-title">The AI Bill of Materials,<br><span class="grad">explained for lawyers</span></h1>
+        <p class="page-lead">Every AI system is built from parts that someone else made: data, a pre-trained model, code libraries. An <strong>AI Bill of Materials (AI-BOM)</strong> is the written list of those parts. For a lawyer it is the starting point of AI due diligence, because you cannot assess liability, consent or security for components you cannot name.</p>
+        <div class="page-meta">
+          <span class="badge">Cyber law</span>
+          <span class="badge">Data protection</span>
+          <span class="badge">AI governance</span>
+          <span class="badge">Updated Dec 2026</span>
+        </div>
+        <nav class="toc" aria-label="On this page">
+          <a href="#what"><span>01</span> What an AI-BOM is</a>
+          <a href="#analogy"><span>02</span> The junior-lawyer analogy</a>
+          <a href="#components"><span>03</span> The four core components</a>
+          <a href="#law"><span>04</span> Where the law asks for it</a>
+          <a href="#example"><span>05</span> A worked example</a>
+          <a href="#discuss"><span>06</span> Questions for class</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ═══ 01 WHAT ═══ -->
+    <section id="what" class="section" aria-labelledby="what-h">
+      <div class="container">
+        <div class="sec-header reveal">
+          <span class="sec-num" aria-hidden="true">01</span>
+          <div>
+            <p class="eyebrow" id="what-h">Definition</p>
+            <h2 class="sec-title">What an AI-BOM is</h2>
+          </div>
+        </div>
+        <div class="prose reveal">
+          <p class="lead">A <strong>Bill of Materials</strong> is an old manufacturing idea: a list of every part that goes into a product. Software borrowed it as the <strong>SBOM</strong>, a list of every open-source and third-party package inside an application, so that when a flaw is found in one package, every affected product can be traced.</p>
+          <p>An <strong>AI-BOM</strong> extends the SBOM to the parts that are unique to machine learning. Ordinary software does what its code says. An AI model does what its <strong>data</strong> and <strong>training</strong> taught it, so the inventory has to record where the data came from, which pre-trained model was used as the starting point, what the resulting model weights are, and which libraries and services the system depends on.</p>
+          <p>India's Computer Emergency Response Team (CERT-In) describes the AI-BOM as a detailed inventory of the components used to develop and deploy an AI model, covering its architecture, datasets, dependencies, performance, security measures and potential misuse risks. Two open standards are used to write one in machine-readable form: the <strong>SPDX 3.0</strong> AI and Dataset profiles, and <strong>CycloneDX</strong> (ML-BOM, from version 1.5).</p>
+        </div>
+        <div class="callout reveal">
+          <span class="callout-icon" aria-hidden="true">⚖️</span>
+          <p><strong>Why lawyers should care:</strong> most legal questions about an AI system, such as whose personal data it learned from, whose copyright it used, who is liable when it fails and whether it can be patched after a breach, turn on facts about its components. The AI-BOM is where those facts are written down.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 02 ANALOGY ═══ -->
+    <section id="analogy" class="section sec-alt" aria-labelledby="analogy-h">
+      <div class="container">
+        <div class="sec-header reveal">
+          <span class="sec-num" aria-hidden="true">02</span>
+          <div>
+            <p class="eyebrow" id="analogy-h">Analogy</p>
+            <h2 class="sec-title">Think of the AI as a junior lawyer</h2>
+          </div>
+        </div>
+        <div class="prose reveal">
+          <p class="lead">Suppose a law firm hires a new junior associate. Before letting them draft opinions for clients, a careful senior partner wants to know where they studied, what they read, who trained them, and which research tools they rely on. Nobody would let an unknown junior argue a case without that background check.</p>
+          <p>An AI system is that junior. It gives confident answers, but the quality and legality of those answers depend on its education and its tools. The AI-BOM is the junior's file: their CV, their reading list, their training record and the list of tools they use.</p>
+        </div>
+
+        <div class="analogy reveal" role="table" aria-label="Junior lawyer compared with an AI system">
+          <div class="an-row an-row--head" role="row">
+            <div role="columnheader">The junior lawyer</div>
+            <div aria-hidden="true"></div>
+            <div role="columnheader">The AI system</div>
+          </div>
+          <div class="an-row" role="row">
+            <div class="an-cell" role="cell"><strong>Law school and reading</strong>The textbooks, judgments and case files they studied. If they learned from a leaked confidential brief, the firm has a problem.</div>
+            <div class="an-arrow" aria-hidden="true">→</div>
+            <div class="an-cell" role="cell"><strong>Training data</strong>The datasets the model learned from. Scraped personal data or copyrighted works create the same kind of problem.</div>
+          </div>
+          <div class="an-row" role="row">
+            <div class="an-cell" role="cell"><strong>Their trained judgement</strong>What they now carry in their head. You cannot ask them to "unlearn" one case they once read.</div>
+            <div class="an-arrow" aria-hidden="true">→</div>
+            <div class="an-cell" role="cell"><strong>Model weights</strong>The billions of numbers that store what the model learned. Removing one person's data from them is hard, which matters for erasure rights.</div>
+          </div>
+          <div class="an-row" role="row">
+            <div class="an-cell" role="cell"><strong>The senior who trained them</strong>Their articleship under another advocate shaped their habits, including the bad ones.</div>
+            <div class="an-arrow" aria-hidden="true">→</div>
+            <div class="an-cell" role="cell"><strong>Base (foundation) model</strong>The pre-trained model from another company that was fine-tuned. Its biases and licence terms flow down to every system built on it.</div>
+          </div>
+          <div class="an-row" role="row">
+            <div class="an-cell" role="cell"><strong>Research tools and books</strong>SCC Online, Manupatra, commentaries. If a tool has an error, every opinion that relied on it is suspect.</div>
+            <div class="an-arrow" aria-hidden="true">→</div>
+            <div class="an-cell" role="cell"><strong>Third-party libraries and services</strong>Open-source code, APIs and plug-ins. A vulnerability in one library affects every system that uses it.</div>
+          </div>
+          <div class="an-row" role="row">
+            <div class="an-cell" role="cell"><strong>Enrolment record and CV</strong>The verifiable file the firm keeps on the junior.</div>
+            <div class="an-arrow" aria-hidden="true">→</div>
+            <div class="an-cell" role="cell"><strong>The AI-BOM itself</strong>The verifiable inventory of all of the above, with versions, sources, licences and owners.</div>
+          </div>
+        </div>
+
+        <div class="callout callout--amber reveal">
+          <span class="callout-icon" aria-hidden="true">💡</span>
+          <p><strong>Where the analogy stops:</strong> a junior lawyer is personally accountable and bound by professional ethics; an AI model is not. Responsibility stays with the people and companies that build and deploy it, which is exactly why the law asks them to document its components.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 03 COMPONENTS ═══ -->
+    <section id="components" class="section" aria-labelledby="comp-h">
+      <div class="container">
+        <div class="sec-header reveal">
+          <span class="sec-num" aria-hidden="true">03</span>
+          <div>
+            <p class="eyebrow" id="comp-h">Inventory</p>
+            <h2 class="sec-title">The four core components</h2>
+          </div>
+        </div>
+        <div class="bom-grid">
+          <article class="comp-card bom-card reveal">
+            <div class="cc-icon cc-icon--1" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <span class="cc-num" aria-hidden="true">01</span>
+            <h3>Training data</h3>
+            <p class="bc-what">The datasets used to train, fine-tune, test and evaluate the model.</p>
+            <p class="bc-label">What the AI-BOM records</p>
+            <ul class="cc-list">
+              <li>Source of each dataset (licensed, scraped, user-generated, synthetic)</li>
+              <li>Whether it contains personal or sensitive data, and the legal basis</li>
+              <li>Licence and copyright position; opt-outs honoured</li>
+              <li>Collection dates, size, known gaps and biases</li>
+            </ul>
+            <p class="bc-q"><em>Legal question:</em> Was there consent or another lawful basis for any personal data used, and can the developer show it?</p>
+          </article>
+
+          <article class="comp-card bom-card reveal rd-1">
+            <div class="cc-icon cc-icon--2" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <span class="cc-num" aria-hidden="true">02</span>
+            <h3>Model weights</h3>
+            <p class="bc-what">The trained parameters: the file that actually is the model.</p>
+            <p class="bc-label">What the AI-BOM records</p>
+            <ul class="cc-list">
+              <li>Model name, version and a cryptographic hash of the weights file</li>
+              <li>Where the weights are stored and who can access them</li>
+              <li>Licence (open-weight, proprietary, research-only)</li>
+              <li>Evaluation results, known limitations and intended use</li>
+            </ul>
+            <p class="bc-q"><em>Legal question:</em> If a person withdraws consent, can their data be removed, or must the model be retrained? Who owns the weights?</p>
+          </article>
+
+          <article class="comp-card bom-card reveal">
+            <div class="cc-icon cc-icon--3" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            </div>
+            <span class="cc-num" aria-hidden="true">03</span>
+            <h3>Base models</h3>
+            <p class="bc-what">The pre-trained foundation model that was adapted (fine-tuned) to build this system.</p>
+            <p class="bc-label">What the AI-BOM records</p>
+            <ul class="cc-list">
+              <li>Provider, model family and exact version</li>
+              <li>Licence terms and use restrictions passed down</li>
+              <li>Provider's own documentation and training-data summary</li>
+              <li>Fine-tuning method and data added on top</li>
+            </ul>
+            <p class="bc-q"><em>Legal question:</em> Which obligations and liabilities flow down from the upstream provider, and which stay with the company that fine-tuned it?</p>
+          </article>
+
+          <article class="comp-card bom-card reveal rd-1">
+            <div class="cc-icon cc-icon--4" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <span class="cc-num" aria-hidden="true">04</span>
+            <h3>Third-party libraries</h3>
+            <p class="bc-what">The code frameworks, packages, APIs and plug-ins the system runs on.</p>
+            <p class="bc-label">What the AI-BOM records</p>
+            <ul class="cc-list">
+              <li>Package names and versions (e.g. PyTorch, Transformers)</li>
+              <li>Open-source licences and their conditions</li>
+              <li>Known vulnerabilities and patch status</li>
+              <li>External APIs and where data is sent</li>
+            </ul>
+            <p class="bc-q"><em>Legal question:</em> If a vulnerable library leads to a data breach, did the organisation take "reasonable security safeguards"?</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 04 LAW ═══ -->
+    <section id="law" class="section sec-alt" aria-labelledby="law-h">
+      <div class="container">
+        <div class="sec-header reveal">
+          <span class="sec-num" aria-hidden="true">04</span>
+          <div>
+            <p class="eyebrow" id="law-h">Regulation</p>
+            <h2 class="sec-title">Where the law asks for it</h2>
+          </div>
+        </div>
+        <div class="prose reveal">
+          <p class="lead">No Indian statute uses the words "AI Bill of Materials" yet. But several laws impose duties that are very hard to meet without one. The AI-BOM is best understood as the <strong>evidence file</strong> that shows compliance.</p>
+        </div>
+
+        <div class="law-grid">
+          <!-- DPDP -->
+          <article class="law-card reveal">
+            <span class="law-flag">India · Data protection</span>
+            <h3>DPDP Act, 2023 and DPDP Rules, 2025</h3>
+            <ul class="cc-list">
+              <li><strong>s. 6 and s. 7:</strong> personal data in training sets needs consent or a listed legitimate use. The AI-BOM shows the source and basis of each dataset.</li>
+              <li><strong>s. 3(c)(ii):</strong> the Act does not apply to personal data made publicly available by the Data Principal. Whether scraped data qualifies is a live question.</li>
+              <li><strong>s. 8(5) and s. 8(6):</strong> reasonable security safeguards and breach intimation. Rule 7 asks for a detailed report to the Board within 72 hours.</li>
+              <li><strong>s. 8(7):</strong> erasure on withdrawal of consent, which raises the model-weights problem above.</li>
+              <li><strong>Rule 13(3):</strong> Significant Data Fiduciaries must verify that their algorithmic software is not likely to pose a risk to Data Principals' rights.</li>
+            </ul>
+            <!-- VERIFY: MeitY proposed (Jan 2026) shortening the 18-month window to 12 months. As of Oct 2026 no amendment was notified. Re-check before publishing. -->
+            <p class="law-status"><b>Status:</b> Rules notified November 2025. Most obligations, including Rules 7 and 13, apply from <b>13 May 2027</b>. Penalties under the Schedule go up to ₹250 crore. See <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2190655" target="_blank" rel="noopener">PIB backgrounder</a>.</p>
+          </article>
+
+          <!-- EU AI Act -->
+          <article class="law-card reveal rd-1">
+            <span class="law-flag">EU · AI regulation</span>
+            <h3>EU AI Act, Regulation (EU) 2024/1689</h3>
+            <ul class="cc-list">
+              <li><strong>Art. 53(1)(d):</strong> general-purpose AI providers must publish a sufficiently detailed summary of training content, using the AI Office template.</li>
+              <li><strong>Art. 53(1)(a)–(b), Annexes XI and XII:</strong> technical documentation for regulators and information for downstream providers who build on the model.</li>
+              <li><strong>Art. 10, Art. 11 and Annex IV:</strong> data governance and technical documentation for high-risk systems.</li>
+              <li><strong>Art. 25:</strong> responsibilities along the AI value chain, when a deployer becomes a provider.</li>
+              <li><strong>Art. 2:</strong> applies to providers outside the EU, including Indian companies, that place systems on the EU market.</li>
+            </ul>
+            <p class="law-status"><b>Status:</b> GPAI duties apply since 2 Aug 2025. The Digital Omnibus, <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener">Regulation (EU) 2026/1744</a>, moved Annex III high-risk duties to <b>2 Dec 2027</b> and Annex I to <b>2 Aug 2028</b>. Full text on <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">EUR-Lex</a>.</p>
+          </article>
+
+          <!-- CERT-In -->
+          <article class="law-card reveal rd-2">
+            <span class="law-flag">India · Cybersecurity</span>
+            <h3>CERT-In guidance and directions</h3>
+            <ul class="cc-list">
+              <li><strong>Technical Guidelines on SBOM, QBOM &amp; CBOM, AIBOM and HBOM (v2.0, 9 July 2025):</strong> the first Indian government document to describe the AI-BOM and its contents.</li>
+              <li>Not mandatory for everyone, but government, public sector, essential services and AI-focused organisations are expected to ask for AI-BOMs in procurement.</li>
+              <li><strong>CERT-In Directions of 28 April 2022 (s. 70B(6), IT Act 2000):</strong> report cyber incidents within 6 hours and keep logs for 180 days. Knowing your components is what makes a 6-hour report possible.</li>
+            </ul>
+            <!-- VERIFY: direct link to the CERT-In guidelines PDF not confirmed; linking to the CERT-In home page. -->
+            <p class="law-status"><b>Status:</b> guidance, increasingly written into contracts and tenders. See <a href="https://www.cert-in.org.in/" target="_blank" rel="noopener">cert-in.org.in</a>.</p>
+          </article>
+        </div>
+
+        <div class="tbl-wrap reveal">
+          <table class="tbl">
+            <caption>Quick map: AI-BOM field to legal hook</caption>
+            <thead>
+              <tr><th>AI-BOM field</th><th>India</th><th>EU AI Act</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dataset source and legal basis</td><td>DPDP s. 6, s. 7, s. 3(c)(ii)</td><td>Art. 10; Art. 53(1)(d)</td></tr>
+              <tr><td>Copyright and licence of data</td><td>Copyright Act 1957 (fair dealing, s. 52)</td><td>Art. 53(1)(c) copyright policy</td></tr>
+              <tr><td>Base model and provider</td><td>Contract and vendor due diligence; DPDP s. 8(2)</td><td>Art. 25; Art. 53(1)(b), Annex XII</td></tr>
+              <tr><td>Libraries and vulnerabilities</td><td>DPDP s. 8(5); CERT-In BOM guidelines</td><td>Art. 15 (accuracy, robustness, cybersecurity)</td></tr>
+              <tr><td>Model version and hash</td><td>CERT-In 2022 Directions (logs, incident reports)</td><td>Art. 11, Annex IV; Art. 12 record-keeping</td></tr>
+              <tr><td>Risk and impact notes</td><td>DPDP Rules, Rule 13 (DPIA, algorithmic due diligence)</td><td>Art. 9 risk management; Art. 27 FRIA</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 05 EXAMPLE ═══ -->
+    <section id="example" class="section" aria-labelledby="ex-h">
+      <div class="container">
+        <div class="sec-header reveal">
+          <span class="sec-num" aria-hidden="true">05</span>
+          <div>
+            <p class="eyebrow" id="ex-h">Worked example</p>
+            <h2 class="sec-title">An AI-BOM for a legal research assistant</h2>
+          </div>
+        </div>
+        <div class="prose reveal">
+          <p>Imagine a Bengaluru start-up, <strong>"NyayaAssist"</strong> (fictional), that sells a chatbot which summarises Indian judgments for law firms. A simplified AI-BOM might look like this. The last column is where the lawyer adds value.</p>
+        </div>
+        <div class="tbl-wrap reveal">
+          <table class="tbl">
+            <caption>Illustrative only. Names and versions are invented for teaching.</caption>
+            <thead>
+              <tr><th>Component</th><th>Type</th><th>Source / licence</th><th>Legal note</th><th>Risk</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Supreme Court and High Court judgments</td><td>Training data</td><td>Public court websites</td><td>Judgments are public, but may name victims, minors or parties whose identities are protected.</td><td><span class="pill-risk pill-risk--md">Medium</span></td></tr>
+              <tr><td>Client queries from beta users</td><td>Fine-tuning data</td><td>Collected in-app</td><td>Personal and privileged data. Needs DPDP consent notice and a privilege review.</td><td><span class="pill-risk pill-risk--hi">High</span></td></tr>
+              <tr><td>Commentary texts</td><td>Training data</td><td>Scraped from a publisher</td><td>Likely copyright infringement unless licensed.</td><td><span class="pill-risk pill-risk--hi">High</span></td></tr>
+              <tr><td><code>open-llm-8b v2.1</code></td><td>Base model</td><td>Open-weight, community licence</td><td>Check use restrictions and attribution duties in the licence.</td><td><span class="pill-risk pill-risk--md">Medium</span></td></tr>
+              <tr><td><code>nyaya-ft-1.3</code> weights</td><td>Model weights</td><td>Proprietary; stored on cloud in Mumbai region</td><td>Record hash and access control; plan for erasure requests.</td><td><span class="pill-risk pill-risk--md">Medium</span></td></tr>
+              <tr><td><code>pytorch</code>, <code>transformers</code></td><td>Libraries</td><td>BSD / Apache 2.0</td><td>Permissive licences; track security advisories and patch.</td><td><span class="pill-risk pill-risk--lo">Low</span></td></tr>
+              <tr><td>Translation API</td><td>External service</td><td>Foreign vendor</td><td>Data leaves India: check DPDP s. 16 and contract terms.</td><td><span class="pill-risk pill-risk--md">Medium</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout--cyan reveal">
+          <span class="callout-icon" aria-hidden="true">🔍</span>
+          <p><strong>Reading the table like a lawyer:</strong> two rows are high risk, and neither is a technical problem. They are a consent problem and a copyright problem, found only because someone wrote the components down.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 06 DISCUSSION ═══ -->
+    <section id="discuss" class="section sec-alt" aria-labelledby="disc-h">
+      <div class="container">
+        <div class="sec-header reveal">
+          <span class="sec-num" aria-hidden="true">06</span>
+          <div>
+            <p class="eyebrow" id="disc-h">For the classroom</p>
+            <h2 class="sec-title">Questions for discussion</h2>
+          </div>
+        </div>
+        <ol class="q-list reveal">
+          <li><strong>Erasure and weights.</strong> A Data Principal withdraws consent under s. 6(4) of the DPDP Act. Their data was in the training set. Is deleting the dataset enough, or does s. 8(7) require retraining the model?</li>
+          <li><strong>Public data.</strong> Does s. 3(c)(ii) exempt personal data scraped from social media profiles that users made public? Who has to prove it was made public by the person themselves?</li>
+          <li><strong>Value chain.</strong> An Indian company fine-tunes a foreign base model and sells the result in the EU. Under Art. 25 of the EU AI Act, when does it become a "provider" with full obligations?</li>
+          <li><strong>Reasonable safeguards.</strong> A breach happens through a known vulnerability in an open-source library listed in the AI-BOM but never patched. Does having the AI-BOM help or hurt the company's defence under s. 8(5)?</li>
+          <li><strong>Should it be mandatory?</strong> CERT-In's AI-BOM guidance is voluntary for most organisations. Make the case for and against making it a statutory duty in India.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══ SOURCES ═══ -->
+    <section id="sources" class="section" aria-labelledby="src-h">
+      <div class="container">
+        <div class="sec-header reveal">
+          <span class="sec-num" aria-hidden="true">07</span>
+          <div>
+            <p class="eyebrow" id="src-h">References</p>
+            <h2 class="sec-title">Sources and further reading</h2>
+          </div>
+        </div>
+        <ul class="src-list reveal">
+          <li>The Digital Personal Data Protection Act, 2023 (Act No. 22 of 2023), Ministry of Electronics and Information Technology.</li>
+          <li>Digital Personal Data Protection Rules, 2025, notified November 2025: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2190655" target="_blank" rel="noopener">PIB backgrounder</a>.</li>
+          <li>Regulation (EU) 2024/1689 (Artificial Intelligence Act): <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li>
+          <li>Regulation (EU) 2026/1744 (Digital Omnibus on AI), in force 27 July 2026: <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li>
+          <li>CERT-In, Technical Guidelines on SBOM, QBOM &amp; CBOM, AIBOM and HBOM, Version 2.0, 9 July 2025: <a href="https://www.cert-in.org.in/" target="_blank" rel="noopener">cert-in.org.in</a>.</li>
+          <li>CERT-In Directions under s. 70B(6) of the Information Technology Act, 2000, dated 28 April 2022.</li>
+          <li>Machine-readable formats: <a href="https://spdx.dev/" target="_blank" rel="noopener">SPDX 3.0</a> (AI and Dataset profiles) and <a href="https://cyclonedx.org/capabilities/mlbom/" target="_blank" rel="noopener">CycloneDX ML-BOM</a>.</li>
+        </ul>
+        <p class="disclaimer">These are teaching notes prepared for law and cyber-law students. They summarise the law as understood in December 2026 and are not legal advice. Statutory timelines, in particular under the DPDP Rules, may change by notification.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">N. Ramachandra</span>
+        <span class="footer-creds">Teaching notes · Law &amp; Technology</span>
+        <span class="footer-copy">&copy; <span id="yr"></span></span>
+        <a href="index.html" class="footer-cv">Back to profile</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="back-top" hidden aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
